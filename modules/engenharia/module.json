@@ -1,0 +1,5 @@
+{
+  "descricao": "Engenheiro especialista na linguagem escolhida, rules da linguagem e auditor de segurança",
+  "ordem": 40,
+  "requer": ["core"]
+}

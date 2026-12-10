@@ -1,0 +1,30 @@
+{
+  "id": "rust",
+  "nome": "Rust",
+  "aliases": ["rs"],
+  "extensoes": ["rs"],
+  "globs": ["**/*.rs"],
+  "comandos": {
+    "test": "cargo test",
+    "lint": "cargo clippy -- -D warnings",
+    "typecheck": "cargo check",
+    "format": "rustfmt"
+  },
+  "allow": [
+    "Bash(cargo test *)",
+    "Bash(cargo test)",
+    "Bash(cargo check *)",
+    "Bash(cargo check)",
+    "Bash(cargo clippy *)",
+    "Bash(rustfmt *)"
+  ],
+  "convencoes": [
+    "Erros com thiserror nas bibliotecas e anyhow nas aplicações; nada de unwrap fora de testes",
+    "Tipos novos (newtype) para IDs e valores de domínio",
+    "Módulos por domínio; pub(crate) por padrão",
+    "clippy sem warnings; testes unitários no mesmo arquivo, integração em tests/"
+  ],
+  "lsp": "rust-analyzer-lsp@claude-plugins-official",
+  "lsp_binario": "rustup component add rust-analyzer",
+  "lsp_binario_cmd": "rust-analyzer"
+}

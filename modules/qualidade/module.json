@@ -1,0 +1,5 @@
+{
+  "descricao": "Hooks de qualidade: formata cada arquivo editado e só deixa o turno terminar com typecheck e lint verdes; MCP do Playwright",
+  "ordem": 50,
+  "requer": ["core"]
+}

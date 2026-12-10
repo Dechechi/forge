@@ -1,0 +1,5 @@
+{
+  "descricao": "Fluxo spec → plano → tarefas → implementação com TDD → verificação, com roadmap e status no início de cada sessão",
+  "ordem": 10,
+  "requer": ["core"]
+}

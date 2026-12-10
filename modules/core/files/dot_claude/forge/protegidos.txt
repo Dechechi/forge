@@ -1,0 +1,12 @@
+# Padrões de arquivo que o Claude não pode editar (um por linha, caminho relativo à raiz).
+# O * casa qualquer coisa, inclusive barras. Linhas com # são comentários.
+.env
+.env.*
+*/.env
+*/.env.*
+*.pem
+*.key
+# Exemplos para ativar conforme o projeto:
+# supabase/migrations/*
+# */generated/*
+# package-lock.json

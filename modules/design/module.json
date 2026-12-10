@@ -1,0 +1,15 @@
+{
+  "descricao": "Design com Impeccable: designer-ux, /design-review, /design-tela, /design-sistema, rules de UI e checagens de design nos hooks",
+  "ordem": 55,
+  "requer": ["core", "qualidade"],
+  "instalar": [
+    {
+      "cmd": "npx impeccable install --providers=claude --scope=project --yes",
+      "porque": "Instala a skill Impeccable no projeto: vocabulário de design, comandos (shape, critique, audit, polish...) e o detector de anti-padrões"
+    },
+    {
+      "cmd": "npx impeccable hooks on",
+      "porque": "Liga os hooks do Impeccable: toda edição de UI passa pelo detector, sem modelo nem API, e os achados voltam ao Claude"
+    }
+  ]
+}

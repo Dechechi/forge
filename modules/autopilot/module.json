@@ -1,0 +1,12 @@
+{
+  "descricao": "Modo autônomo: o Claude segue o roadmap tarefa após tarefa, registra dúvidas sem parar o fluxo e roda até sem supervisão",
+  "ordem": 60,
+  "requer": ["core", "spec-driven"],
+  "gitignore": [
+    ".claude/forge/autopilot.ativo",
+    ".claude/forge/autopilot.pausa",
+    ".claude/forge/autopilot.iteracoes",
+    ".claude/forge/autopilot.assinatura",
+    ".claude/forge/autopilot.log"
+  ]
+}

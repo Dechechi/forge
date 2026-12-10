@@ -1,0 +1,5 @@
+{
+  "descricao": "/kickoff: descoberta do produto, pesquisa de mercado, escolha da stack com ADR e roadmap inicial",
+  "ordem": 70,
+  "requer": ["core", "spec-driven", "arquitetura", "negocio", "engenharia"]
+}

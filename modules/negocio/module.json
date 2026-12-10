@@ -1,0 +1,12 @@
+{
+  "descricao": "Estrategista de negócio, pesquisa de mercado, precificação, visão do produto e plugin de product management",
+  "ordem": 30,
+  "requer": ["core"],
+  "plugins": [
+    {
+      "nome": "product-management@knowledge-work-plugins",
+      "marketplace": "anthropics/knowledge-work-plugins",
+      "porque": "Skills oficiais da Anthropic para specs, roadmap, pesquisa com usuários e análise de concorrência"
+    }
+  ]
+}

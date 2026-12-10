@@ -1,0 +1,23 @@
+{
+  "name": "forge",
+  "version": "0.2.1",
+  "description": "Monta o seu setup completo do Claude Code em qualquer projeto: agentes, skills, hooks, ADRs e fluxo spec-driven.",
+  "type": "module",
+  "bin": {
+    "forge": "bin/forge.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "modules",
+    "languages",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "test": "node test/smoke.js"
+  },
+  "license": "MIT"
+}

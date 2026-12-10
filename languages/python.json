@@ -1,0 +1,30 @@
+{
+  "id": "python",
+  "nome": "Python",
+  "aliases": ["py"],
+  "extensoes": ["py"],
+  "globs": ["**/*.py"],
+  "comandos": {
+    "test": "uv run pytest -q",
+    "lint": "uv run ruff check .",
+    "typecheck": "uv run pyright",
+    "format": "uv run ruff format"
+  },
+  "allow": [
+    "Bash(uv run pytest *)",
+    "Bash(uv run ruff *)",
+    "Bash(uv run pyright)",
+    "Bash(uv run pyright *)"
+  ],
+  "convencoes": [
+    "Python 3.12+, dependências com uv e pyproject.toml",
+    "Type hints em todas as funções públicas; pyright no modo strict para o domínio",
+    "Modelos de dados com dataclasses ou Pydantic; valide entrada externa na borda",
+    "ruff para lint e formatação; nada de imports com *",
+    "pytest com fixtures; testes em tests/ espelhando a estrutura de src/",
+    "Sem lógica de negócio em views ou handlers: use serviços de domínio"
+  ],
+  "lsp": "pyright-lsp@claude-plugins-official",
+  "lsp_binario": "npm install -g pyright",
+  "lsp_binario_cmd": "pyright-langserver"
+}

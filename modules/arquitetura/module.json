@@ -1,0 +1,5 @@
+{
+  "descricao": "Agente arquiteto, ADRs com /adr, revisão de arquitetura e docs/ARQUITETURA.md",
+  "ordem": 20,
+  "requer": ["core"]
+}

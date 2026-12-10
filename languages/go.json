@@ -1,0 +1,30 @@
+{
+  "id": "go",
+  "nome": "Go",
+  "aliases": ["golang"],
+  "extensoes": ["go"],
+  "globs": ["**/*.go"],
+  "comandos": {
+    "test": "go test ./...",
+    "lint": "golangci-lint run",
+    "typecheck": "go vet ./...",
+    "format": "gofmt -w"
+  },
+  "allow": [
+    "Bash(go test *)",
+    "Bash(go vet *)",
+    "Bash(go build *)",
+    "Bash(golangci-lint run *)",
+    "Bash(gofmt *)"
+  ],
+  "convencoes": [
+    "Estrutura cmd/ e internal/; pacotes pequenos com nomes curtos e sem stutter",
+    "Erros retornados e embrulhados com fmt.Errorf(\"contexto: %w\", err); nada de panic em fluxo normal",
+    "context.Context como primeiro parâmetro em operações de I/O",
+    "Interfaces pequenas, definidas por quem consome",
+    "Testes table-driven; go test -race no CI"
+  ],
+  "lsp": "gopls-lsp@claude-plugins-official",
+  "lsp_binario": "go install golang.org/x/tools/gopls@latest",
+  "lsp_binario_cmd": "gopls"
+}

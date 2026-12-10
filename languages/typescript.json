@@ -1,0 +1,32 @@
+{
+  "id": "typescript",
+  "nome": "TypeScript / Node",
+  "aliases": ["ts", "node", "javascript", "js"],
+  "extensoes": ["ts", "tsx", "js", "jsx", "mjs", "cjs"],
+  "globs": ["**/*.ts", "**/*.tsx"],
+  "comandos": {
+    "test": "{{PM}} test",
+    "lint": "{{PM}} run lint",
+    "typecheck": "{{PMX}} tsc --noEmit",
+    "format": "{{PMX}} prettier --write --ignore-unknown"
+  },
+  "allow": [
+    "Bash({{PM}} test)",
+    "Bash({{PM}} test *)",
+    "Bash({{PM}} run lint)",
+    "Bash({{PM}} run lint *)",
+    "Bash({{PMX}} tsc --noEmit)",
+    "Bash({{PMX}} prettier *)"
+  ],
+  "convencoes": [
+    "strict: true no tsconfig; nada de any sem comentário justificando",
+    "Tipos de domínio explícitos; valide entrada externa com zod (ou similar) na borda",
+    "Funções puras no domínio, efeitos colaterais nas bordas (rotas, jobs, adapters)",
+    "Erros esperados como resultado tipado; exceções só para o inesperado",
+    "Testes com Vitest ou Jest, um arquivo de teste ao lado do código (*.test.ts)",
+    "Imports absolutos via alias do tsconfig; sem barrel files gigantes"
+  ],
+  "lsp": "typescript-lsp@claude-plugins-official",
+  "lsp_binario": "npm install -g typescript typescript-language-server",
+  "lsp_binario_cmd": "typescript-language-server"
+}

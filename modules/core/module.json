@@ -1,0 +1,6 @@
+{
+  "descricao": "Base de todo projeto: CLAUDE.md, permissões, proteção de arquivos, /commit, revisor de código e fila de perguntas",
+  "ordem": 0,
+  "requer": [],
+  "gitignore": ["CLAUDE.local.md", ".claude/settings.local.json"]
+}
