@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 — 2026-12-10
+- O Claude passa a conhecer o forge: seção "Setup do projeto (forge)" no CLAUDE.md e permissão para rodar `forge list`, `forge doctor` e `npx forge`.
+- Nova skill `/forge`: mostra o estado do setup, a fase do projeto e o próximo comando ou skill, separando o que é terminal do que é chat.
+- Novo comando `forge update`: aplica novidades do forge num projeto já iniciado sem sobrescrever arquivos.
+
 ## 0.2.1 — 2026-12-10
 - Windows: todos os hooks declaram `"shell": "bash"` (Git Bash no Windows, sh no macOS e Linux) e os scripts normalizam caminhos com barra invertida.
 - `forge doctor` no Windows confere o Git Bash e sugere `winget install jqlang.jq`.

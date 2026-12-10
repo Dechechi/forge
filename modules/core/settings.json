@@ -10,7 +10,11 @@
       "Bash(git add *)",
       "Bash(git commit *)",
       "Bash(git switch *)",
-      "Bash(git branch *)"
+      "Bash(git branch *)",
+      "Bash(forge list)",
+      "Bash(forge doctor)",
+      "Bash(forge plugins)",
+      "Bash(npx forge *)"
     ],
     "ask": [
       "Bash(git push *)",

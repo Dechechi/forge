@@ -9,3 +9,8 @@
 - Ambiguidade que muda comportamento, dados, custo ou arquitetura: pergunte com AskUserQuestion, oferecendo opções e a sua recomendação.
 - Sem ninguém para responder (sessão sem supervisão): registre em docs/PERGUNTAS.md e siga com outra tarefa independente.
 - Detalhe reversível e de baixo impacto: decida, siga em frente e registre a decisão na mensagem do commit.
+
+## Setup do projeto (forge)
+- Este projeto foi montado com o forge, um CLI de terminal. Comandos forge rodam no terminal (ou aqui com `!`, como `!forge doctor`); skills como /kickoff e /spec são digitadas direto no chat, sem "forge" na frente.
+- Terminal: `forge list` (módulos e linguagem), `forge doctor` (confere dependências e hooks), `forge add <módulo>`, `forge lang <typescript|python|go|rust>`, `forge update` (aplica novidades do forge sem sobrescrever arquivos), `forge plugins --instalar`.
+- Chat: `/forge` mostra o estado do setup e o próximo passo. Quando o usuário não souber o que fazer, sugira o próximo comando ou skill com base na fase do projeto.

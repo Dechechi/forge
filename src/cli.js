@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import * as F from './core.js';
 
+const VERSAO = F.readJSON(path.join(F.ROOT, 'package.json'), {}).version;
 const tty = process.stdout.isTTY;
 const cor = (c) => (s) => (tty ? `\x1b[${c}m${s}\x1b[0m` : s);
 const negrito = cor(1);
@@ -21,6 +22,7 @@ ${negrito('Uso')}
   forge list                   Lista módulos e linguagens
   forge plugins [--instalar]   Mostra (ou instala) os plugins recomendados
   forge doctor                 Confere se está tudo funcionando
+  forge update                 Aplica novidades do forge sem sobrescrever seus arquivos
 
 ${negrito('Opções')}
   -y, --yes            Sem perguntas, usa os padrões
@@ -61,6 +63,7 @@ export async function main(argv) {
   if (cmd === 'list') return list(dir);
   if (cmd === 'plugins') return plugins(dir, o);
   if (cmd === 'doctor') return doctor(dir);
+  if (cmd === 'update') return update(dir);
   throw new Error(`comando desconhecido: ${cmd}. Veja "forge --help".`);
 }
 
@@ -129,7 +132,7 @@ async function init(dir, o) {
   }
 
   const manifest = {
-    forge: '0.2.1',
+    forge: VERSAO,
     projeto: nome,
     linguagem: langId && langId !== 'sugerir' ? F.getLang(langId).id : 'a-definir',
     modulos: [],
@@ -162,6 +165,18 @@ async function lang(dir, id, o) {
   console.log(`\nComandos em ${cinza('.claude/forge/comandos.sh')}. Rode ${negrito('forge plugins')} para o language server.`);
 }
 
+async function update(dir) {
+  const manifest = F.readManifest(dir);
+  if (!manifest) throw new Error('rode "forge init" antes.');
+  const antes = manifest.forge;
+  manifest.forge = VERSAO;
+  const instalados = F.listModules().filter((m) => manifest.modulos.includes(m.id));
+  const r = F.install(dir, manifest, instalados);
+  resumo(r, manifest);
+  console.log(`\nAtualizado de ${antes || '?'} para ${VERSAO}. Arquivos que você já tinha foram mantidos; o bloco do forge no CLAUDE.md e o settings.json foram refeitos por mesclagem.`);
+  console.log(`Reinicie o Claude Code (saia e rode ${negrito('claude')} de novo) para carregar as mudanças.\n`);
+}
+
 function resumo(r, manifest) {
   console.log(`\n${verde('✔')} ${negrito(manifest.projeto)}: ${manifest.modulos.join(', ')}`);
   console.log(`  Linguagem: ${r.lang ? r.lang.nome : amarelo('a definir')}`);
@@ -181,7 +196,7 @@ function proximos(manifest) {
   console.log(`  1. ${negrito('forge doctor')}               confere dependências e hooks`);
   console.log(`  2. ${negrito('forge plugins --instalar')}   instala os plugins recomendados`);
   const kick = manifest.linguagem === 'a-definir' || manifest.modulos.includes('kickoff');
-  console.log(`  3. ${negrito('claude')} e depois ${negrito(kick ? '/kickoff' : '/spec <sua ideia>')}`);
+  console.log(`  3. ${negrito('claude')} e, no chat, ${negrito(kick ? '/kickoff' : '/spec <sua ideia>')} ${cinza('(ou /forge para ver o próximo passo)')}`);
   console.log(`  4. Revise e commite: git add -A && git commit -m "chore: setup do Claude Code (forge)"\n`);
 }
 

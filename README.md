@@ -4,7 +4,7 @@ Monta o seu setup completo do Claude Code em qualquer projeto, com um comando:
 agentes, skills, hooks, ADRs, fluxo spec-driven e modo autônomo.
 
 ```bash
-npx github:SEU-USUARIO/forge init
+npx github:Dechechi/forge init
 ```
 
 ## O que ele instala
@@ -33,6 +33,7 @@ forge lang python                # define a linguagem (gera engenheiro, rules e 
 forge list                       # módulos e linguagens, com o que está instalado
 forge plugins --instalar         # instala plugins e ferramentas recomendados (LSP, Impeccable...)
 forge doctor                     # confere node, claude, jq, git, hooks e comandos
+forge update                     # traz novidades do forge para um projeto já iniciado
 ```
 
 Arquivos que já existem nunca são sobrescritos sem `--force`. O `.claude/settings.json` e o `.mcp.json` são mesclados: suas regras ficam, as do forge entram. No CLAUDE.md, o forge só mexe no bloco entre `<!-- forge:inicio -->` e `<!-- forge:fim -->`.
@@ -40,7 +41,7 @@ Arquivos que já existem nunca são sobrescritos sem `--force`. O `.claude/setti
 ## Como publicar o seu
 
 1. Crie um repositório (pode ser privado) e suba esta pasta.
-2. Em qualquer projeto: `npx github:SEU-USUARIO/forge init`. Repositório privado funciona se o seu git tiver acesso.
+2. Em qualquer projeto: `npx github:Dechechi/forge init`. Repositório privado funciona se o seu git tiver acesso.
 3. Para desenvolver o próprio forge: `npm link` dentro da pasta e use `forge` em qualquer lugar.
 
 ## Como evoluir

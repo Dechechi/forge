@@ -121,6 +121,19 @@ teste('proteção funciona com caminhos do Windows', () => {
   assert.equal(roda('C:\\Users\\eu\\app\\src\\a.ts'), 0);
 });
 
+teste('update traz arquivos novos sem sobrescrever os editados', () => {
+  const skill = path.join(a, '.claude/skills/forge/SKILL.md');
+  assert.ok(fs.existsSync(skill));
+  fs.rmSync(skill);
+  fs.writeFileSync(path.join(a, '.claude/skills/commit/SKILL.md'), 'MEU COMMIT');
+  const out = forge(a, 'update');
+  assert.match(out, /Atualizado de/);
+  assert.ok(fs.existsSync(skill));
+  assert.equal(ler(a, '.claude/skills/commit/SKILL.md'), 'MEU COMMIT');
+  assert.match(ler(a, 'CLAUDE.md'), /## Setup do projeto \(forge\)/);
+  assert.ok(JSON.parse(ler(a, '.claude/settings.json')).permissions.allow.includes('Bash(forge doctor)'));
+});
+
 teste('recusa módulo desconhecido', () => {
   const r = spawnSync('node', [bin, 'add', 'inexistente', '--dir', b], { encoding: 'utf8' });
   assert.notEqual(r.status, 0);
