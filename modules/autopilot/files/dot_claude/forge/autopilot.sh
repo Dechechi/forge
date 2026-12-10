@@ -3,8 +3,10 @@
 # Abre uma sessão nova do Claude por tarefa (contexto limpo a cada volta) até acabar o roadmap.
 #
 # Uso:   .claude/forge/autopilot.sh [voltas]
-# Ajuste: FORGE_MODO=auto|acceptEdits|dontAsk   FORGE_TURNOS=80
-# Se o seu plano não oferece o modo auto, use FORGE_MODO=dontAsk com as permissões allow do settings.json.
+# Ajuste: FORGE_MODO=auto|acceptEdits   FORGE_TURNOS=80
+# Se o modo auto não estiver disponível na sua conta, use FORGE_MODO=acceptEdits: edições passam,
+# e comandos fora da lista allow do settings.json são negados (sem ninguém para aprovar).
+# No Windows, rode pelo Git Bash.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 1
 

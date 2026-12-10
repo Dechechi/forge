@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.3 — 2026-12-10
+- autopilot.sh: a alternativa ao modo auto passa a ser `acceptEdits` (com `dontAsk` as edições seriam negadas).
+
 ## 0.2.2 — 2026-12-10
 - O Claude passa a conhecer o forge: seção "Setup do projeto (forge)" no CLAUDE.md e permissão para rodar `forge list`, `forge doctor` e `npx forge`.
 - Nova skill `/forge`: mostra o estado do setup, a fase do projeto e o próximo comando ou skill, separando o que é terminal do que é chat.

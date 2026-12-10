@@ -1,6 +1,6 @@
 {
   "name": "forge",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Monta o seu setup completo do Claude Code em qualquer projeto: agentes, skills, hooks, ADRs e fluxo spec-driven.",
   "type": "module",
   "bin": {
